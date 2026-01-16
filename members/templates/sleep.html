@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Sleep Tracking</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Sleep</button>
+</form>
+
+<hr>
+
+<h3>Your Sleep Records</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Date</th>
+        <th>Sleep Hours</th>
+    </tr>
+
+    {% for s in sleep_records %}
+    <tr>
+        <td>{{ s.date }}</td>
+        <td>{{ s.hours }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No sleep data yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

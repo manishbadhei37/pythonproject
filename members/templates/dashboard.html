@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<hr>
+
+<h3>Today's Lifestyle Summary</h3>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <tr>
+        <th>Parameter</th>
+        <th>Value</th>
+        <th>Healthy Requirement</th>
+    </tr>
+    <tr>
+        <td>Sleep</td>
+        <td>{{ sleep_hours }} hours</td>
+        <td>≥ 7 hours</td>
+    </tr>
+    <tr>
+        <td>Walking</td>
+        <td>{{ walking }} minutes</td>
+        <td>≥ 30 minutes</td>
+    </tr>
+    <tr>
+        <td>Running</td>
+        <td>{{ running }} minutes</td>
+        <td>≥ 20 minutes</td>
+    </tr>
+    <tr>
+        <td>Yoga</td>
+        <td>{{ yoga }} minutes</td>
+        <td>≥ 20 minutes</td>
+    </tr>
+</table>
+
+<br>
+
+{% if warnings %}
+    <h3 style="color:red;">⚠ Lifestyle Warnings</h3>
+    <ul>
+        {% for warning in warnings %}
+            <li>{{ warning }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <h3 style="color:green;">✅ Your lifestyle is healthy today</h3>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wellness System</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    <h3>Lifestyle & Wellness System</h3>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'profile' %}">Profile</a>
+    <a href="{% url 'activity' %}">Activity</a>
+    <a href="{% url 'diet' %}">Diet</a>
+    <a href="{% url 'sleep' %}">Sleep</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

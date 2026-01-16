@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Diet Tracking</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Meal</label>
+    <select name="meal_type">
+        <option>Breakfast</option>
+        <option>Lunch</option>
+        <option>Dinner</option>
+    </select>
+
+    <label>Food Name</label>
+    <input type="text" name="food_name">
+
+    <label>Calories</label>
+    <input type="number" name="calories">
+
+    <button type="submit">Add Meal</button>
+</form>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Meal</th>
+        <th>Food</th>
+        <th>Calories</th>
+    </tr>
+    {% for d in diet %}
+    <tr>
+        <td>{{ d.date }}</td>
+        <td>{{ d.meal_type }}</td>
+        <td>{{ d.food_name }}</td>
+        <td>{{ d.calories }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

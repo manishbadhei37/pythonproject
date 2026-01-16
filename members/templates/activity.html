@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Activity Tracking</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Activity</button>
+</form>
+
+<hr>
+
+<h3>Your Activities</h3>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Activity</th>
+        <th>Duration (min)</th>
+    </tr>
+
+    {% for a in activities %}
+    <tr>
+        <td>{{ a.date }}</td>
+        <td>{{ a.activity_type }}</td>
+        <td>{{ a.duration }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No activities yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

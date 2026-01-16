@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+.navbar {
+    background: #2c3e50;
+    padding: 10px;
+    color: white;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+}
+
+h2 {
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    background: #0077cc;
+    color: white;
+    border: none;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #005fa3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background: #0077cc;
+    color: white;
+    padding: 8px;
+}
+
+table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.card {
+    background: #eef2f7;
+    padding: 15px;
+}
+
+.result {
+    margin-top: 10px;
+    font-weight: bold;
+}
+.login-container {
+    width: 300px;
+    margin: 150px auto;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+    text-align: center;
+}
